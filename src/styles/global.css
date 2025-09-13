@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+    color-scheme: light dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Onest', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Smooth scroll for anchor navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent horizontal scroll on mobile */
+body {
+    overflow-x: hidden;
+}
+
+/* Touch improvements for mobile */
+@media (max-width: 640px) {
+    /* Better text sizing for mobile */
+    * {
+        -webkit-text-size-adjust: 100%;
+    }
+}

@@ -1,0 +1,17 @@
+---
+import { GraduationCap } from "lucide-react";
+import { FormacionCarousel } from "./FormacionCarousel.tsx";
+---
+
+<div
+    id="education"
+    class="flex flex-col justify-center items-center w-full mx-auto min-h-screen px-4 py-8"
+>
+    <div class="flex flex-row justify-center items-center gap-x-3 mb-8 flex-wrap">
+        <GraduationCap className="size-6 sm:size-8" />
+        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center">Formación</h2>
+    </div>
+    <div class="w-full flex justify-center">
+        <FormacionCarousel client:load />
+    </div>
+</div>

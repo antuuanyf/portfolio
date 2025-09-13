@@ -1,0 +1,32 @@
+---
+import "@/styles/global.css";
+import Background from "@/components/Background.astro";
+import TopBar from "@/components/TopBar.astro";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Antonio Monreal Diaz - Portfolio</title>
+		<script>
+			// Eliminar hash de la URL al cargar la página y ir al inicio
+			if (window.location.hash) {
+				// Eliminar el hash de la URL sin recargar la página
+				history.replaceState('', '', window.location.pathname + window.location.search);
+				// Ir al inicio de la página
+				window.scrollTo(0, 0);
+			}
+		</script>
+	</head>
+	<body class="overflow-x-hidden selection:bg-blue-300/20">
+		<Background />
+		<TopBar />
+		<main class="relative">
+			<slot />
+		</main>
+	</body>
+</html>

@@ -1,0 +1,54 @@
+---
+import LinkedInIcon from "./icons/LinkedIn.astro";
+import GitHubIcon from "./icons/GitHub.astro";
+import { Badge } from "./ui/badge";
+import InicioAvatar from "./InicioAvatar.tsx";
+
+const SOCIAL_MEDIA_LINKS = [
+    {
+        platform: "LinkedIn",
+        url: "https://www.linkedin.com/in/antonio-monreal-diaz-2b230426a",
+        icon: LinkedInIcon,
+    },
+    {
+        platform: "GitHub",
+        url: "https://github.com/antuuanyf",
+        icon: GitHubIcon,
+    }
+];
+---
+
+<div
+    id="top"
+    class="flex flex-col justify-center items-center min-h-screen gap-y-6 px-4 pt-16 sm:pt-0"
+>
+    <InicioAvatar client:load />
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-3 text-center">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">¡Hola!, soy Antonio</h1>
+        <Badge variant={"outline"} className="whitespace-nowrap">Disponible para trabajar</Badge>
+    </div>
+    <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-center max-w-2xl opacity-80 leading-relaxed">
+        Soy un desarrollador <strong>Fullstack</strong> con experiencia en la creación
+        de <strong>páginas web</strong> y <strong>aplicaciones para Android.</strong> Desde Madrid, España 🇪🇸.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-3 w-full max-w-sm sm:max-w-none">
+        {
+            SOCIAL_MEDIA_LINKS.map((link) => {
+                const Icon = link.icon;
+                return (
+                    <a
+                        href={link.url}
+                        class="w-full sm:w-auto flex flex-row gap-x-2 justify-center items-center 
+                            bg-white/10 backdrop-blur-sm border border-black/20 dark:border-white/20 
+                            rounded-full px-4 py-3 hover:scale-105 hover:bg-white/20 transition-all duration-200"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Icon class="size-4 sm:size-5 fill-black/70 dark:fill-white/70" />
+                        <span class="text-sm sm:text-base">{link.platform}</span>
+                    </a>
+                );
+            })
+        }
+    </div>
+</div>

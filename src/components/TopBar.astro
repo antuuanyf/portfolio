@@ -1,0 +1,29 @@
+---
+const SECTIONS = [
+    { id: "top", title: "Inicio" },
+    { id: "experience", title: "Experiencia" },
+    { id: "education", title: "Formación" },
+    { id: "contact", title: "Contacto" },
+];
+---
+
+<nav class="fixed top-2 left-2 right-2 z-50 sm:top-3 sm:left-0 sm:right-0">
+    <div class="flex justify-center items-center">
+        <ul
+            class="flex flex-row gap-x-1 gap-y-1 justify-center bg-white/10 backdrop-blur-md items-center border border-black/20 dark:border-white/20 rounded-full px-2 py-1.5 sm:px-3 sm:py-2 w-full sm:w-auto max-w-none sm:max-w-full"
+        >
+            {
+                SECTIONS.map((section) => (
+                    <li class="flex-1 sm:flex-none text-center">
+                        <a 
+                            href={`#${section.id}`}
+                            class="flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition text-sm px-1 sm:px-2 py-1 rounded-full hover:bg-white/10"
+                        >
+                            {section.title}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</nav>
